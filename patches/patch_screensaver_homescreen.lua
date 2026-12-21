@@ -257,7 +257,13 @@ function P.apply()
         local show_r = recent_demand > 0
 
         local bs = { current_fp = nil, recent_fps = {}, prefetched_data = {} }
-        local ok_sh, SH = pcall(require, "desktop_modules/module_books_shared")
+        local ok_sh, SH = pcall(require, "modules/sui_module_books_shared")
+        if not ok_sh then
+            ok_sh, SH = pcall(require, "desktop_modules/module_books_shared")
+        end
+        if not ok_sh then
+            logger.warn("SimpleUI screensaver: book module load failed", SH)
+        end
         if ok_sh and SH and (show_c or show_r) then
             local opts = {}
             if type(SH.isCurrentExcluded) == "function" then
